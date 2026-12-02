@@ -5,6 +5,7 @@ from math import log
 
 from cortex.articulated_causal_influence import (
     ArticulatedCausalInfluence,
+    ArticulatedCausalPolicy,
     CausalArticulationObservation,
 )
 from cortex.geometric_temporal_transport import GeometricTemporalTransport
@@ -87,3 +88,34 @@ def test_higher_order_causal_change_can_preserve_temporal_identity() -> None:
     assert dict(effect.by_dimension)[1] < 1.0e-12
     assert dict(effect.by_dimension)[2] > 0.24
     assert effect.full_joint_distance > 0.99
+
+
+def test_unavailable_weighted_dimension_abstains_until_shared_support_recovers() -> None:
+    # A higher-order-only policy is valid even when this evidence pair currently
+    # shares only one probe. More samples cannot make that missing metric defined.
+    from dataclasses import replace
+
+    model = ArticulatedCausalInfluence(policy=ArticulatedCausalPolicy(
+        dimension_weights=(0.0, 0.0, 1.0), min_group_observations=2, window=2,
+    ))
+    control = _read("uniform", 0.20)
+    marker_only = replace(
+        control, probes=(PROBES[0],),
+        distribution=(((0,), 0.20), ((1,), 0.80)),
+        used_constraints=((0,),), max_dimension=0,
+    )
+    _observe_repeated(model, control=control, intervention=marker_only, n=2)
+    effect = model.effect("action", "world")
+    assert effect.supported is False
+    assert effect.influence == 0.0
+    assert effect.shared_probes == (PROBES[0],)
+    assert effect.intervention_observations == effect.control_observations == 2
+    assert abs(effect.full_joint_distance - 0.6) < 1.0e-12
+    assert abs(dict(effect.by_dimension)[0] - 0.6) < 1.0e-12
+
+    # The same bounded estimator must recover once both windows have the probes
+    # needed by the policy; a lack of metric support is not permanent poisoning.
+    _observe_repeated(model, control=_read("even", .5), intervention=_read("odd", .5), n=2)
+    recovered = model.effect("action", "world")
+    assert recovered.supported is True
+    assert recovered.influence > 0.24

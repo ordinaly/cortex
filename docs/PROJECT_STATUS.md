@@ -6,6 +6,35 @@ Executable specification: **spec-v0.9.5**
 
 This document is the canonical human-readable status page for the active repository. For the detailed system design, data flow, state boundaries, and reasoning mechanics, see [ARCHITECTURE.md](ARCHITECTURE.md). Historical experiment details remain reproducible from Git history, research code, and committed benchmark summaries. The prioritized cross-track roadmap is maintained in [PROJECT_MILESTONES.md](PROJECT_MILESTONES.md).
 
+## Current consolidation checkpoint — 2 December 2026
+
+The question-learning through perception stack (PRs #112–117) and the separate
+articulated-causal-influence module (#110) now share one baseline. See the
+[consolidation record](RESEARCH_CONSOLIDATION_2026_12_02.md) for module boundaries,
+validation, and the older open work kept outside this checkpoint.
+
+- Learning: supplied probes, selective acquisition, typed composition, bounded
+  motif discovery, and counterexample-driven rule revision.
+- Perception: versioned feature input, persistent binding, independent naming
+  evidence, and directed relation proposals requiring explicit acceptance.
+- Causal influence: distributional intervention/control comparisons with an
+  explicit unsupported result when weighted dimensions are unavailable.
+
+Consolidation makes these research components available together. It does not
+promote them into the frozen native runtime or connect perception to autonomous
+rule discovery automatically. The generated-video fixture uses classical colour
+segmentation; natural-video neural evaluation remains open.
+
+The bounded opportunity-exploration prototype from the recovery assessment is
+not part of this baseline. Review that next under an explicit acquisition/search
+budget, after this consolidation. PRs #92 and #95 remain separate backlog items;
+their distinct characterization and tuning changes have not been silently
+discarded or promoted.
+
+The sections below retain milestone-specific scope and historical results. Their
+older PR numbers and validation narratives are provenance, not a current list of
+unmerged changes.
+
 ## Active architecture direction — Autonomous Core + LPU v0.1
 
 The main Cortex path is now being simplified around **Cortex-owned persistent
@@ -813,3 +842,71 @@ Cortex currently supports claims about:
 - the published native and research performance campaigns.
 
 It does not yet support claims of universal logic, general superiority to neural networks, or broad real-world dominance.
+
+## Possibility Geometry v0.1 — finite research oracle
+
+An opt-in [possibility reference layer](CORTEX_POSSIBILITY_GEOMETRY_V0_1.md) now implements exact rational
+probability transport, observation-conditioned updates, coherent finite-trace
+probes, predictive neighbourhoods, and an exact partition closure check.
+It preserves competing explanations and reports impossible observations explicitly.
+Candidates and kernels are supplied; autonomous discovery, native runtime wiring,
+and compression remain deferred. Existing geometric compatibility scores are not
+automatically interpreted as environment transition probabilities.
+
+## Question learning v0.2 — bounded research experiment
+
+The [question-learning experiment](CORTEX_QUESTION_LEARNING_V0_2.md) learns conditional outcome laws from
+acquired observations, validates one proposed distinction on fresh evidence, and
+uses the finite possibility reference to choose paid questions. Ten held-out
+learnable seeds show 10.12% decision error versus 25.10% for random questioning
+at the same evaluation query count; ten noise-only controls reject refinement.
+Initial learning still queries both supplied probes. Sensor invention, noisy
+observation models, online structural revision and native integration are deferred.
+
+## Selective training v0.3 — partial observation experiment
+
+[Selective acquisition during learning](CORTEX_SELECTIVE_TRAINING_V0_3.md) now updates only acquired
+properties, retains random exploration, and validates a frozen proposal on fresh
+evidence. At 64 discovery queries, ten-seed mean error is 12.01% active versus
+13.85% random and 18.44% exhaustive at equal total acquisition costs. At larger
+budgets their decision error converges. Stopping rules, noisy sensors, changing
+regimes and native integration remain deferred.
+
+## Compositional language v0.1 — typed relational expressions
+
+The [composition research layer](CORTEX_COMPOSITIONAL_LANGUAGE_V0_1.md) abstracts bounded motifs into named
+expressions, composes their typed roles, and proposes relational rule schemas
+from examples. It reuses the existing proof-dependency engine for context-local
+derivations, conflicts and retractions. Fresh validation is separate from proposal.
+Candidate motifs, primitive invariants and role types remain supplied; autonomous
+mining, probabilistic rule calibration and native promotion remain deferred.
+
+## Autonomous pattern discovery v0.1
+
+The [bounded discovery research layer](CORTEX_PATTERN_DISCOVERY_V0_1.md) now enumerates connected
+patterns from context-local assumed facts, abstracts recurring motifs, and
+selects predictive rules using separate validation episodes and an explicit
+syntax cost. Candidate motifs no longer need to be supplied in this layer.
+Primitive symbols, types, episode boundaries and observed outcome queries remain
+inputs. The synthetic demo transfers to unseen entities; changing the underlying
+rule exposes the need for future online revision. Native controller promotion
+and measured storage compression remain deferred.
+
+## Counterexample-driven rule revision v0.1
+
+The [revision research layer](CORTEX_RULE_REVISION_V0_1.md) predicts before consuming labels,
+records proof-backed counterexamples, quarantines implicated rules, and validates
+replacements on later disjoint evidence blocks. Unaffected rules stay active.
+Observed context predicates can narrow a rule; hidden context discovery and
+retrieval are not implemented. Immediate suspension and a two-counterexample
+window policy are compared with frozen rules and periodic relearning. Native
+controller integration, calibrated noise handling and negative-head learning
+remain deferred.
+
+## Perception adapter v0.1
+
+The [model-neutral perception boundary](CORTEX_PERCEPTION_ADAPTER_V0_1.md) binds observation
+features to persistent IDs while keeping names and directed relation proposals
+as separate evidence. It supports bounded local-video decoding and explicit
+statement acceptance. A controlled video fixture passes with the frozen Python
+reference core; neural perception and natural-video accuracy remain untested.

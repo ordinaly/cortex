@@ -22,6 +22,12 @@ For all probes shared across the retained intervention and control samples, Cort
 
 The causal influence score is the weighted mean total-variation distance between intervention and control articulation mixtures.
 
+If the shared probes cannot represent any dimension with positive policy weight,
+the read returns `supported=False` and zero influence. Group counts and available
+marginal/full-joint distances remain available as diagnostics. This is an
+unavailable metric, not evidence of a zero causal effect; later observations can
+restore support as the bounded windows change.
+
 This differs intentionally from v1.1 temporal transport:
 
 - `K` protects lower-dimensional geometry so identity may survive rearticulation;

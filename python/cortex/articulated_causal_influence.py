@@ -176,14 +176,16 @@ class ArticulatedCausalInfluence:
             weighted += weight * value
             weight_sum += weight
 
-        influence = weighted / weight_sum
         full_joint_distance = _tv(
             self._mixture(intervention, shared),
             self._mixture(control, shared),
         )
         return CausalInfluenceRead(
-            influence=influence,
-            supported=True,
+            # Sufficient group counts do not guarantee that any available
+            # marginal dimension has positive policy weight. Preserve the
+            # diagnostics, but abstain when the requested metric is unavailable.
+            influence=weighted / weight_sum if weight_sum > 0.0 else 0.0,
+            supported=weight_sum > 0.0,
             by_dimension=tuple(by_dimension),
             full_joint_distance=full_joint_distance,
             shared_probes=shared,

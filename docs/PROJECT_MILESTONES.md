@@ -10,6 +10,19 @@ This document separates the next Cortex milestones into three parallel tracks:
 
 The tracks should remain distinct. A successful research prototype is not automatically production semantics, and a runtime optimization is not evidence of a new reasoning capability.
 
+## Consolidation checkpoint — 2 December 2026
+
+PRs #112–117 consolidate question learning through perception; #110 supplies the
+separate articulated-causal-influence module. The
+[checkpoint record](RESEARCH_CONSOLIDATION_2026_12_02.md) identifies their actual
+integration boundaries and verification scope.
+
+The next proposed sequence is bounded exploration for persistent unanswered
+queries, then a single perception-to-prediction-and-revision experiment with
+independent evaluation. Those changes are not implemented by this consolidation.
+The older #92 OWR-B characterization branch and #95 closed-loop tuning branch
+remain outside it and require separate reconciliation/review.
+
 ---
 
 ## Current coordinates

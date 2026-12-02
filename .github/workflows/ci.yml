@@ -73,6 +73,7 @@ jobs:
           tests/test_native_layers.py
           tests/test_native_graph.py
           tests/test_native_runtime.py
+          tests/test_perception.py
           tests/test_autonomy.py
           tests/test_autonomy_campaign.py
           tests/test_lpu.py
@@ -95,6 +96,9 @@ jobs:
           tests/test_noisy_semantic_revision.py
           tests/test_latent_concept_induction.py
           tests/test_concept_semantic_integration.py
+          tests/test_rule_revision.py
+          tests/test_pattern_discovery.py
+          tests/test_compositional_language.py
           tests/test_proof_dependency.py
           tests/test_planning_replanning.py
           tests/test_open_world_novelty.py
@@ -112,6 +116,10 @@ jobs:
           tests/test_lazy_distance_materialization.py
           tests/test_post_lazy_stage_profile.py
           tests/test_single_buffer_kernel_refresh.py
+          tests/test_selective_training.py
+          tests/test_question_learning.py
+          tests/test_possibility_geometry.py
+          tests/test_articulated_causal_influence.py
           tests/test_versioning.py
           -q
 
