@@ -25,6 +25,18 @@ It is not a foundation model and it is not a raw perception model. The stable na
 
 This document explains how the current implementation answers those questions.
 
+### Consolidated research boundary — 2 December 2026
+
+The [consolidation checkpoint](RESEARCH_CONSOLIDATION_2026_12_02.md) combines the
+question-learning, selective-acquisition, composition, discovery, revision, and
+perception modules with articulated causal influence. The native flow described
+below remains the frozen runtime contract. In the research path, explicit caller
+acceptance exports perception relations as knowledge statements; episode
+construction, outcome acquisition, and delivery to the symbolic learner remain
+separate integration responsibilities. Causal influence requires controlled
+intervention/control evidence. Neither a perception score nor temporal succession
+is automatically promoted to truth or causal evidence.
+
 ---
 
 ## 1. The mental model

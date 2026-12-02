@@ -6,6 +6,35 @@ Executable specification: **spec-v0.9.5**
 
 This document is the canonical human-readable status page for the active repository. For the detailed system design, data flow, state boundaries, and reasoning mechanics, see [ARCHITECTURE.md](ARCHITECTURE.md). Historical experiment details remain reproducible from Git history, research code, and committed benchmark summaries. The prioritized cross-track roadmap is maintained in [PROJECT_MILESTONES.md](PROJECT_MILESTONES.md).
 
+## Current consolidation checkpoint — 2 December 2026
+
+The question-learning through perception stack (PRs #112–117) and the separate
+articulated-causal-influence module (#110) now share one baseline. See the
+[consolidation record](RESEARCH_CONSOLIDATION_2026_12_02.md) for module boundaries,
+validation, and the older open work kept outside this checkpoint.
+
+- Learning: supplied probes, selective acquisition, typed composition, bounded
+  motif discovery, and counterexample-driven rule revision.
+- Perception: versioned feature input, persistent binding, independent naming
+  evidence, and directed relation proposals requiring explicit acceptance.
+- Causal influence: distributional intervention/control comparisons with an
+  explicit unsupported result when weighted dimensions are unavailable.
+
+Consolidation makes these research components available together. It does not
+promote them into the frozen native runtime or connect perception to autonomous
+rule discovery automatically. The generated-video fixture uses classical colour
+segmentation; natural-video neural evaluation remains open.
+
+The bounded opportunity-exploration prototype from the recovery assessment is
+not part of this baseline. Review that next under an explicit acquisition/search
+budget, after this consolidation. PRs #92 and #95 remain separate backlog items;
+their distinct characterization and tuning changes have not been silently
+discarded or promoted.
+
+The sections below retain milestone-specific scope and historical results. Their
+older PR numbers and validation narratives are provenance, not a current list of
+unmerged changes.
+
 ## Active architecture direction — Autonomous Core + LPU v0.1
 
 The main Cortex path is now being simplified around **Cortex-owned persistent

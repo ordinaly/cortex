@@ -119,6 +119,7 @@ jobs:
           tests/test_selective_training.py
           tests/test_question_learning.py
           tests/test_possibility_geometry.py
+          tests/test_articulated_causal_influence.py
           tests/test_versioning.py
           -q
 

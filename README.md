@@ -10,7 +10,13 @@ Cortex is not a chatbot, foundation model, or raw perception system. It can sit 
 
 ## Current status
 
-Cortex currently has three independent provenance coordinates:
+The [2 December 2026 consolidation checkpoint](docs/RESEARCH_CONSOLIDATION_2026_12_02.md)
+brings question learning, selective acquisition, typed composition, motif
+discovery, counterexample revision, perception adapters, and articulated causal
+influence into the same repository baseline. These are opt-in research modules;
+the native runtime and its frozen behavioral contract remain separate.
+
+Cortex tracks these independent provenance coordinates:
 
 | Surface | Current state |
 |---|---|
@@ -18,8 +24,15 @@ Cortex currently has three independent provenance coordinates:
 | frozen executable specification | **spec-v0.9.5** |
 | predictive-geometry research frontier | **v1.22-R** |
 | autonomy/plasticity research default | **Relational Regime Plasticity v0.1** |
+| learning and perception research baseline | **PRs #112–117; causal influence #110** |
 
 The stable runtime and the research frontiers are intentionally separate. The frozen executable specification remains the behavioral oracle, while experimental mechanisms advance independently until they have earned promotion through explicit validation. Predictive-geometry engineering remains at **v1.22-R**; the autonomous relational-learning track has frozen **Relational Regime Plasticity v0.1** as its current research default. **Autonomy Robustness & Temporal Plasticity v1** has completed Phase B; source-aware current evidence and execution freshness passed their declared research gates.
+
+The next integration boundary is explicit: accepted perception relations can be
+exported with persistent identities and provenance, but do not yet automatically
+feed the rule learner. Bounded exploration from unanswered queries and natural
+neural-video evaluation remain proposed follow-ups. The validated video fixture
+uses colour segmentation and the frozen Python reference core.
 
 For a detailed explanation of how Cortex works, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). For the live project summary, see [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md); the consolidated milestone ladder is [docs/PROJECT_MILESTONES.md](docs/PROJECT_MILESTONES.md).
 
