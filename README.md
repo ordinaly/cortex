@@ -8,6 +8,10 @@ Cortex consumes structured observations and maintains a compact, revisable model
 
 Cortex is not a chatbot, foundation model, or raw perception system. It can sit behind a perceptual encoder, but its own role is persistent structural reasoning over time.
 
+For a visual introduction, see the [25-slide project presentation](docs/presentations/cortex-project-overview-2026-12-02/README.md),
+with architecture diagrams, engineering choices, measured results, and milestones.
+It includes a PDF, editable PowerPoint, and speaker notes.
+
 ## Current status
 
 The [2 December 2026 consolidation checkpoint](docs/RESEARCH_CONSOLIDATION_2026_12_02.md)
