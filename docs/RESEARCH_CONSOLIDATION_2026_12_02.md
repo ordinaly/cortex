@@ -79,5 +79,6 @@ its own prospective, budget-aware evaluation.
 | [#92](https://github.com/ordinaly/cortex/pull/92) | Separate OWR-B characterization branch. It conflicts with later characterization changes and contains different fixtures/baselines; it requires explicit reconciliation rather than automatic merging or closure. |
 | [#95](https://github.com/ordinaly/cortex/pull/95) | Separate closed-loop tuning/confirmation and optional temporal-guard work. It remains pending dedicated review of the protocol and validation evidence; no tuning policy is promoted here. |
 
-Keeping these branches open preserves their work without confusing them with the
-consolidated stack. Their review is a distinct backlog item.
+Keeping these branches open preserved their work outside the consolidated stack.
+The subsequent [review of both PRs](reviews/2026-12-06-open-pr-review.md)
+records their evidence, remaining integration work, and recommended dispositions.
