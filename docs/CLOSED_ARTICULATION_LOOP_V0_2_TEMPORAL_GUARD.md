@@ -2,6 +2,9 @@
 
 Status: **development refinement after static-policy confirmation failure**.
 
+For the archived result, implementation/protocol differences, integration checks,
+and opt-in usage, see [Results and integration](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md).
+
 ## Motivation
 
 The static v0.2 confirmation panel did not promote any candidate.
@@ -54,7 +57,8 @@ The guard:
 - does not fabricate a contradiction;
 - automatically decays away after in-order evidence resumes.
 
-It is disabled by default until validation.
+It remains disabled by default. Development validation selects a candidate;
+changing defaults requires a separate promotion decision.
 
 ## Frozen tuning grid
 

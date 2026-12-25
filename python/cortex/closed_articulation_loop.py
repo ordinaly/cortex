@@ -912,7 +912,7 @@ class ClosedArticulationLoop:
         threshold = self.policy.temporal_guard_threshold
         if (
             threshold is not None
-            and disorder_pressure + 1.0e-12 >= threshold
+            and disorder_pressure >= threshold
             and state is ArticulationState.EXECUTE
         ):
             # Temporal disorder is learner-visible uncertainty about whether

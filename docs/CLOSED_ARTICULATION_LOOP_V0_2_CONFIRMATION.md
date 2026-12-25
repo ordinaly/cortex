@@ -2,6 +2,9 @@
 
 Status: **frozen development confirmation panel**.
 
+This is the preserved amendment. See [Results and integration](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
+for its rejection outcome and the later optional guard.
+
 ## Why this amendment exists
 
 The first factorized v0.2 tuning campaign behaved correctly as a falsification

@@ -8,6 +8,7 @@ execution, and does not generate official seeds.
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 import sys
@@ -21,6 +22,7 @@ from cortex.closed_articulation_loop import (
     ClosedLoopPolicy,
     EvidenceAtom,
 )
+from cortex.regime_plasticity import RegimePlasticityPolicy
 from open_world_robustness_world import PROTOCOL, HiddenWorld, build_suite
 
 PROBE = "closed-articulation-loop-v0.1-owr-development-probe"
@@ -325,6 +327,8 @@ def _pool_metric(rows, path):
 
 
 def campaign(worlds_per_stage: int, material: str, *, policy=None, regime_policy=None):
+    policy = policy or ClosedLoopPolicy()
+    regime_policy = regime_policy or RegimePlasticityPolicy()
     worlds = build_suite(
         material=material,
         count=worlds_per_stage,
@@ -392,20 +396,9 @@ def campaign(worlds_per_stage: int, material: str, *, policy=None, regime_policy
         "protocol": PROBE,
         "parent_protocol": PROTOCOL,
         "mode": "development-probe",
-        "policy": {
-            "active_budget": (policy or ClosedLoopPolicy()).active_budget,
-            "latent_budget": (policy or ClosedLoopPolicy()).latent_budget,
-            "utility_decay": (policy or ClosedLoopPolicy()).utility_decay,
-            "dependence_min_overlap": (policy or ClosedLoopPolicy()).dependence_min_overlap,
-            "dependence_agreement": (policy or ClosedLoopPolicy()).dependence_agreement,
-            "episode_min_completed": (policy or ClosedLoopPolicy()).episode_min_completed,
-            "episode_separation_ratio": (policy or ClosedLoopPolicy()).episode_separation_ratio,
-            "recurrence_min_history": (policy or ClosedLoopPolicy()).recurrence_min_history,
-            "recurrence_confirmations": (policy or ClosedLoopPolicy()).recurrence_confirmations,
-            "residual_window": (policy or ClosedLoopPolicy()).residual_window,
-            "compound_min_events": (policy or ClosedLoopPolicy()).compound_min_events,
-            "late_event_tolerance": (policy or ClosedLoopPolicy()).late_event_tolerance,
-        },
+        "policy": asdict(policy),
+        "regime_policy": asdict(regime_policy),
+        "material": material,
         "worlds_per_stage": worlds_per_stage,
         "aggregate": aggregate,
         "rows": rows,

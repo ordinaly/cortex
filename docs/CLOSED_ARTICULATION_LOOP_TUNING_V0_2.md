@@ -2,6 +2,9 @@
 
 Status: **development tuning preregistration**.
 
+This is the preserved protocol. See [Results and integration](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
+for the outcome and subsequent confirmation/guard work.
+
 This campaign fine-tunes the research-only Closed Articulation Loop v0.1
 without changing the OWR generators, using OWR-E, generating official seeds, or
 modifying the native runtime.

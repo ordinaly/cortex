@@ -1,11 +1,6 @@
 name: cortex-closed-articulation-loop-v0.2-confirmation
 
 on:
-  pull_request:
-    paths:
-      - "research/closed_articulation_loop_confirmation.py"
-      - "docs/CLOSED_ARTICULATION_LOOP_V0_2_CONFIRMATION.md"
-      - ".github/workflows/closed-articulation-loop-v0.2-confirmation.yml"
   workflow_dispatch:
 
 jobs:

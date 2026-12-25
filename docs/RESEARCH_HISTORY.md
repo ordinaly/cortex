@@ -1,6 +1,6 @@
 # Cortex research history
 
-This file keeps a compact record of the active research lineage. Detailed superseded milestone documents were removed from the active documentation surface during repository cleanup; their source, tests, result summaries, and full Git history remain available.
+This is a historical record of selected experiments, including negative results. Version labels and proposed follow-ups describe those checkpoints. For present decisions use [Current status](PROJECT_STATUS.md) and the [roadmap](PROJECT_MILESTONES.md); the [research catalogue](research/README.md) indexes the detailed reports.
 
 ## v1.1-R — multiresolution semantic geometry
 
@@ -106,17 +106,7 @@ Measured the fused prequential step internally at 72, 144, and 288 anchors.
 
 Perceptual responsibility computation is the dominant stage at every scale, around **49–54%** of measured runtime. Cache refresh is second, around 20–24%.
 
-The next research target is an exact perceptual fast path using the invariant that stored anchors are already normalized.
-
-## Current direction
-
-Two immediate scientific directions are now well motivated:
-
-1. **v1.15-R cache-refresh attribution/decomposition**, following the passed v1.14-R exact perceptual fast path;
-2. **Cortex Reasoning Map v1**, with structural analogy/isomorphism now passed and latent concept induction next.
-
-The Reasoning Map then proceeds toward structural analogy/isomorphism, latent-concept induction, explicit proof dependency, planning/replanning, and open-world novelty attribution. See [REASONING_MAP_V1.md](REASONING_MAP_V1.md).
-
+This profile motivated the later [v1.14 exact perceptual fast path](EXACT_PERCEPTUAL_FAST_PATH_V1_14_RESULT.md).
 
 ## kinship-composition-v1 — structured logical composition
 

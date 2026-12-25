@@ -1,6 +1,10 @@
 # Cortex Reasoning Map v1
 
-Status: **active research program**.
+Status: **capability programme and recorded research checkpoints**.
+
+For current implementation gaps and iteration order, use [Current status](PROJECT_STATUS.md)
+and the [roadmap](PROJECT_MILESTONES.md). The campaign descriptions below preserve
+their original scopes; they are not a second live task list.
 
 The Reasoning Map is a capability-oriented benchmark program for Cortex.
 
@@ -283,7 +287,7 @@ while preserving the exact full-search minimum cost.
 
 See [NOVELTY_AWARE_REPLANNING_V1.md](NOVELTY_AWARE_REPLANNING_V1.md).
 
-The next scientific milestone is **Open-World Robustness v1**, stressing the
+The subsequent **Open-World Robustness v1** investigation stresses the
 integrated adaptive loop under stochastic corruption, missing evidence,
 persistence variation, gradual shifts, compound novelty, and confidence
 calibration.

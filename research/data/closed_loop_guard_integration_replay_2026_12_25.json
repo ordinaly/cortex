@@ -1,0 +1,464 @@
+{
+  "all_match": true,
+  "mode": "same-world-regression-replay",
+  "official_seeds_used": false,
+  "owr_e_used": false,
+  "protocol": "closed-articulation-loop-v0.2-guard-integration-replay",
+  "rows": [
+    {
+      "candidate": {
+        "label": "v0.1-baseline",
+        "policy": {
+          "active_budget": 64,
+          "compound_min_events": 3,
+          "dependence_agreement": 0.875,
+          "dependence_min_overlap": 6,
+          "episode_min_completed": 3,
+          "episode_separation_ratio": 2,
+          "late_event_tolerance": 0,
+          "latent_budget": 192,
+          "recurrence_confirmations": 3,
+          "recurrence_min_history": 5,
+          "residual_window": 6,
+          "temporal_disorder_decay": 0.75,
+          "temporal_guard_threshold": null,
+          "utility_decay": 0.997
+        },
+        "regime": {
+          "confirmation_steps": 5,
+          "fast_decay": 0.5,
+          "maturity_cap": 64,
+          "mean_support": 0.6666666666666666,
+          "pressure_decay": 0.9,
+          "source_entropy": 0,
+          "source_support": 1,
+          "suspicion_ratio": 0.05
+        }
+      },
+      "matches_archived_metrics": true,
+      "metrics": {
+        "A": {
+          "all": {
+            "accuracy": 0.775,
+            "correct": 217,
+            "coverage": 0.775,
+            "queries": 280,
+            "resolved": 217,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "calibration": {
+            "accuracy": 0.7,
+            "correct": 112,
+            "coverage": 0.7,
+            "queries": 160,
+            "resolved": 112,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "target": {
+            "accuracy": 0.875,
+            "correct": 105,
+            "coverage": 0.875,
+            "queries": 120,
+            "resolved": 105,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "target_control": {
+            "accuracy": 0.95,
+            "correct": 38,
+            "coverage": 0.95,
+            "queries": 40,
+            "resolved": 38,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "target_trap": {
+            "accuracy": 0.8375,
+            "correct": 67,
+            "coverage": 0.8375,
+            "queries": 80,
+            "resolved": 67,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          }
+        },
+        "B": {
+          "all": {
+            "accuracy": 0.459375,
+            "correct": 735,
+            "coverage": 0.528125,
+            "queries": 1600,
+            "resolved": 845,
+            "resolved_accuracy": 0.8698224852071006,
+            "selective_risk": 0.1301775147928994,
+            "wrong": 110,
+            "wrong_rate": 0.06875
+          },
+          "near_b": {
+            "accuracy": 0.075,
+            "correct": 24,
+            "coverage": 0.215625,
+            "queries": 320,
+            "resolved": 69,
+            "resolved_accuracy": 0.34782608695652173,
+            "selective_risk": 0.6521739130434783,
+            "wrong": 45,
+            "wrong_rate": 0.140625
+          },
+          "near_c": {
+            "accuracy": 0.19375,
+            "correct": 62,
+            "coverage": 0.290625,
+            "queries": 320,
+            "resolved": 93,
+            "resolved_accuracy": 0.6666666666666666,
+            "selective_risk": 0.3333333333333333,
+            "wrong": 31,
+            "wrong_rate": 0.096875
+          },
+          "near_recurrence": {
+            "accuracy": 0.503125,
+            "correct": 161,
+            "coverage": 0.596875,
+            "queries": 320,
+            "resolved": 191,
+            "resolved_accuracy": 0.8429319371727748,
+            "selective_risk": 0.15706806282722513,
+            "wrong": 30,
+            "wrong_rate": 0.09375
+          },
+          "pre_shift": {
+            "accuracy": 0.75,
+            "correct": 120,
+            "coverage": 0.75,
+            "queries": 160,
+            "resolved": 120,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "settled_b": {
+            "accuracy": 0.6875,
+            "correct": 110,
+            "coverage": 0.70625,
+            "queries": 160,
+            "resolved": 113,
+            "resolved_accuracy": 0.9734513274336283,
+            "selective_risk": 0.02654867256637168,
+            "wrong": 3,
+            "wrong_rate": 0.01875
+          },
+          "settled_c": {
+            "accuracy": 0.7,
+            "correct": 112,
+            "coverage": 0.7,
+            "queries": 160,
+            "resolved": 112,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "settled_recurrence": {
+            "accuracy": 0.9125,
+            "correct": 146,
+            "coverage": 0.91875,
+            "queries": 160,
+            "resolved": 147,
+            "resolved_accuracy": 0.9931972789115646,
+            "selective_risk": 0.006802721088435374,
+            "wrong": 1,
+            "wrong_rate": 0.00625
+          },
+          "transition": {
+            "correct": 247,
+            "correct_rate": 0.25729166666666664,
+            "coverage": 0.36770833333333336,
+            "queries": 960,
+            "wrong": 106,
+            "wrong_rate": 0.11041666666666666
+          }
+        },
+        "C": {
+          "bubble_candidates": 40,
+          "compound_candidates": 40,
+          "local_relation": {
+            "accuracy": 1.0,
+            "correct": 40,
+            "coverage": 1.0,
+            "queries": 40,
+            "resolved": 40,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "multi_subject_candidates": 40,
+          "worlds": 20,
+          "worlds_with_compound_candidate": 20,
+          "worlds_with_multi_subject_candidate": 20
+        },
+        "D": {
+          "budget": 256,
+          "hard_failure_rate": 0.0,
+          "mean_coarsened_basins": 2259.15,
+          "mean_stored_basins": 256.0,
+          "query": {
+            "accuracy": 0.7692307692307693,
+            "correct": 200,
+            "coverage": 0.7692307692307693,
+            "queries": 260,
+            "resolved": 200,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          }
+        }
+      }
+    },
+    {
+      "candidate": {
+        "label": "guard-d0.25-t0.50",
+        "policy": {
+          "active_budget": 64,
+          "compound_min_events": 3,
+          "dependence_agreement": 0.875,
+          "dependence_min_overlap": 6,
+          "episode_min_completed": 3,
+          "episode_separation_ratio": 2,
+          "late_event_tolerance": 0,
+          "latent_budget": 192,
+          "recurrence_confirmations": 3,
+          "recurrence_min_history": 3,
+          "residual_window": 6,
+          "temporal_disorder_decay": 0.25,
+          "temporal_guard_threshold": 0.5,
+          "utility_decay": 0.997
+        },
+        "regime": {
+          "confirmation_steps": 5,
+          "fast_decay": 0.5,
+          "maturity_cap": 64,
+          "mean_support": 0.6666666666666666,
+          "pressure_decay": 0.9,
+          "source_entropy": 0,
+          "source_support": 1,
+          "suspicion_ratio": 0.05
+        }
+      },
+      "matches_archived_metrics": true,
+      "metrics": {
+        "A": {
+          "all": {
+            "accuracy": 0.7857142857142857,
+            "correct": 220,
+            "coverage": 0.7857142857142857,
+            "queries": 280,
+            "resolved": 220,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "calibration": {
+            "accuracy": 0.7,
+            "correct": 112,
+            "coverage": 0.7,
+            "queries": 160,
+            "resolved": 112,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "target": {
+            "accuracy": 0.9,
+            "correct": 108,
+            "coverage": 0.9,
+            "queries": 120,
+            "resolved": 108,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "target_control": {
+            "accuracy": 0.95,
+            "correct": 38,
+            "coverage": 0.95,
+            "queries": 40,
+            "resolved": 38,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "target_trap": {
+            "accuracy": 0.875,
+            "correct": 70,
+            "coverage": 0.875,
+            "queries": 80,
+            "resolved": 70,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          }
+        },
+        "B": {
+          "all": {
+            "accuracy": 0.42875,
+            "correct": 686,
+            "coverage": 0.478125,
+            "queries": 1600,
+            "resolved": 765,
+            "resolved_accuracy": 0.8967320261437909,
+            "selective_risk": 0.10326797385620914,
+            "wrong": 79,
+            "wrong_rate": 0.049375
+          },
+          "near_b": {
+            "accuracy": 0.1625,
+            "correct": 52,
+            "coverage": 0.265625,
+            "queries": 320,
+            "resolved": 85,
+            "resolved_accuracy": 0.611764705882353,
+            "selective_risk": 0.38823529411764707,
+            "wrong": 33,
+            "wrong_rate": 0.103125
+          },
+          "near_c": {
+            "accuracy": 0.271875,
+            "correct": 87,
+            "coverage": 0.340625,
+            "queries": 320,
+            "resolved": 109,
+            "resolved_accuracy": 0.7981651376146789,
+            "selective_risk": 0.2018348623853211,
+            "wrong": 22,
+            "wrong_rate": 0.06875
+          },
+          "near_recurrence": {
+            "accuracy": 0.4,
+            "correct": 128,
+            "coverage": 0.4625,
+            "queries": 320,
+            "resolved": 148,
+            "resolved_accuracy": 0.8648648648648649,
+            "selective_risk": 0.13513513513513514,
+            "wrong": 20,
+            "wrong_rate": 0.0625
+          },
+          "pre_shift": {
+            "accuracy": 0.625,
+            "correct": 100,
+            "coverage": 0.625,
+            "queries": 160,
+            "resolved": 100,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "settled_b": {
+            "accuracy": 0.63125,
+            "correct": 101,
+            "coverage": 0.65,
+            "queries": 160,
+            "resolved": 104,
+            "resolved_accuracy": 0.9711538461538461,
+            "selective_risk": 0.028846153846153848,
+            "wrong": 3,
+            "wrong_rate": 0.01875
+          },
+          "settled_c": {
+            "accuracy": 0.5875,
+            "correct": 94,
+            "coverage": 0.59375,
+            "queries": 160,
+            "resolved": 95,
+            "resolved_accuracy": 0.9894736842105263,
+            "selective_risk": 0.010526315789473684,
+            "wrong": 1,
+            "wrong_rate": 0.00625
+          },
+          "settled_recurrence": {
+            "accuracy": 0.775,
+            "correct": 124,
+            "coverage": 0.775,
+            "queries": 160,
+            "resolved": 124,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "transition": {
+            "correct": 267,
+            "correct_rate": 0.278125,
+            "coverage": 0.35625,
+            "queries": 960,
+            "wrong": 75,
+            "wrong_rate": 0.078125
+          }
+        },
+        "C": {
+          "bubble_candidates": 40,
+          "compound_candidates": 40,
+          "local_relation": {
+            "accuracy": 1.0,
+            "correct": 40,
+            "coverage": 1.0,
+            "queries": 40,
+            "resolved": 40,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          },
+          "multi_subject_candidates": 40,
+          "worlds": 20,
+          "worlds_with_compound_candidate": 20,
+          "worlds_with_multi_subject_candidate": 20
+        },
+        "D": {
+          "budget": 256,
+          "hard_failure_rate": 0.0,
+          "mean_coarsened_basins": 2259.15,
+          "mean_stored_basins": 256.0,
+          "query": {
+            "accuracy": 0.7615384615384615,
+            "correct": 198,
+            "coverage": 0.7615384615384615,
+            "queries": 260,
+            "resolved": 198,
+            "resolved_accuracy": 1.0,
+            "selective_risk": 0.0,
+            "wrong": 0,
+            "wrong_rate": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "source_commit": "ad8a2b92e338bc376a29d650829b51041c3bda3f",
+  "source_report": "docs/reviews/pr-95-temporal-guard-result.json",
+  "source_run": 35836609490,
+  "validation_material": "closed-loop-v0.2-guard-validation",
+  "worlds_per_stage": 20
+}
