@@ -12,7 +12,7 @@ Then choose the question you want to answer.
 | How do identity, relations, memory, and reasoning fit together? | [Architecture](ARCHITECTURE.md) |
 | What is implemented, experimental, or still missing? | [Current status](PROJECT_STATUS.md) |
 | What should we complete next? | [Roadmap and milestones](PROJECT_MILESTONES.md) |
-| What must happen to the older PRs? | [Review of #92 and #95](reviews/2026-12-06-open-pr-review.md) |
+| What remains of the older PRs? | [#92 reconciliation review](reviews/2026-12-06-open-pr-review.md), [#95 integration result](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md) |
 
 ## Inspect the implementation and evidence
 

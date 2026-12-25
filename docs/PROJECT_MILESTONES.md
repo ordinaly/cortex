@@ -31,8 +31,9 @@ complete a well-designed experiment without justifying the next implementation.
 - Keep the README short and move detail behind a documentation index.
 - Remove completed tasks from the live roadmap and retain their result reports.
 - Resolve #92 by reconciling its unique comparisons with the newer OWR fixtures.
-- Finish #95's result documentation and integration review; keep parameter
-  promotion a separate explicit decision.
+- #95's optional guard and campaign tools are integrated with a
+  [result record and replay](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md).
+  Parameter promotion remains a separate explicit decision.
 
 The [PR review](reviews/2026-12-06-open-pr-review.md) specifies the remaining work.
 This milestone is complete only when the PR dispositions are recorded; a docs

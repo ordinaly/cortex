@@ -1,3 +1,7 @@
+from math import nextafter
+
+import pytest
+
 from cortex.articulation_controller import ArticulationState
 from cortex.closed_articulation_loop import (
     ClosedArticulationLoop,
@@ -298,3 +302,111 @@ def test_alternating_reporters_are_not_mistaken_for_one_episode():
     groups = loop.provenance_groups()
     assert len(groups) >= 1
     assert not loop._episodic_coreporting(groups)
+
+
+def test_temporal_disorder_guard_suspends_execution_without_rewriting_history():
+    policy = ClosedLoopPolicy(
+        temporal_disorder_decay=0.5,
+        temporal_guard_threshold=1.0,
+    )
+    loop = ClosedArticulationLoop(policy)
+
+    first = loop.observe(_atom(("ctx",), "A", 10, arrival_time=10))
+    assert first.state is ArticulationState.EXECUTE
+
+    late = loop.observe(_atom(("ctx",), "A", 5, arrival_time=11))
+    assert late.historical_only
+    assert late.accepted_relation == "A"
+    assert late.temporal_disorder_pressure == 1.0
+    assert late.temporal_guarded
+    assert late.state is ArticulationState.UNRESOLVED
+
+    fresh = loop.observe(_atom(("ctx",), "A", 11, arrival_time=12))
+    assert not fresh.historical_only
+    assert fresh.temporal_disorder_pressure == 0.5
+    assert not fresh.temporal_guarded
+    assert fresh.accepted_relation == "A"
+    assert fresh.state is ArticulationState.EXECUTE
+
+
+def test_temporal_disorder_guard_is_disabled_by_default():
+    loop = ClosedArticulationLoop()
+
+    loop.observe(_atom(("ctx",), "A", 10, arrival_time=10))
+    late = loop.observe(_atom(("ctx",), "A", 5, arrival_time=11))
+
+    assert late.historical_only
+    assert late.temporal_disorder_pressure > 0.0
+    assert not late.temporal_guarded
+    assert late.state is ArticulationState.EXECUTE
+
+
+def test_temporal_guard_never_suspends_an_ordered_stream_at_a_tiny_threshold():
+    loop = ClosedArticulationLoop(
+        ClosedLoopPolicy(temporal_guard_threshold=1.0e-15)
+    )
+    for step in range(3):
+        read = loop.observe(_atom(("ctx",), "A", step))
+        assert read.temporal_disorder_pressure == 0.0
+        assert not read.temporal_guarded
+        assert read.state is ArticulationState.EXECUTE
+
+
+def test_temporal_guard_releases_strictly_below_the_threshold():
+    loop = ClosedArticulationLoop(ClosedLoopPolicy(
+        temporal_disorder_decay=nextafter(1.0, 0.0),
+        temporal_guard_threshold=1.0,
+    ))
+    loop.observe(_atom(("ctx",), "A", 10))
+    late = loop.observe(_atom(("ctx",), "OLD", 5, arrival_time=11))
+    assert late.temporal_guarded
+    fresh = loop.observe(_atom(("ctx",), "A", 11, arrival_time=12))
+    assert fresh.temporal_disorder_pressure < 1.0
+    assert not fresh.temporal_guarded
+    assert fresh.state is ArticulationState.EXECUTE
+
+
+def test_temporal_guard_is_context_local_and_preserves_underlying_evidence():
+    guarded = ClosedArticulationLoop(ClosedLoopPolicy(
+        temporal_disorder_decay=0.5,
+        temporal_guard_threshold=1.0,
+    ))
+    unguarded = ClosedArticulationLoop(
+        ClosedLoopPolicy(temporal_disorder_decay=0.5)
+    )
+    atoms = [
+        _atom(("ctx",), "A", 10),
+        _atom(("ctx",), "OLD", 5, arrival_time=11),
+        _atom(("other",), "B", 12),
+        _atom(("other",), "B", 13),
+        _atom(("ctx",), "A", 11, arrival_time=14),
+    ]
+    reads = []
+    for atom in atoms:
+        read = guarded.observe(atom)
+        baseline = unguarded.observe(atom)
+        reads.append(read)
+        assert read.accepted_relation == baseline.accepted_relation
+        assert guarded.snapshot == unguarded.snapshot
+        assert guarded.condition(atom.context) == unguarded.condition(atom.context)
+        assert (guarded._trackers[atom.context].snapshot
+                == unguarded._trackers[atom.context].snapshot)
+    assert reads[1].temporal_guarded
+    assert reads[1].accepted_relation == "A"
+    assert {row.relation for row in reads[1].active_memory} == {"A", "OLD"}
+    assert reads[2].temporal_disorder_pressure == 0.0
+    assert reads[2].state is ArticulationState.EXECUTE
+    assert reads[-1].temporal_disorder_pressure == 0.5
+    assert not reads[-1].temporal_guarded
+
+
+@pytest.mark.parametrize("decay", [-0.1, 1.0, float("nan"), float("inf")])
+def test_temporal_guard_rejects_invalid_decay(decay):
+    with pytest.raises(ValueError, match="temporal_disorder_decay"):
+        ClosedLoopPolicy(temporal_disorder_decay=decay)
+
+
+@pytest.mark.parametrize("threshold", [0.0, -1.0, float("nan"), float("inf")])
+def test_temporal_guard_rejects_invalid_threshold(threshold):
+    with pytest.raises(ValueError, match="temporal_guard_threshold"):
+        ClosedLoopPolicy(temporal_guard_threshold=threshold)

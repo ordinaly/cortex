@@ -120,3 +120,8 @@ Recommended completion:
 
 These findings belong to the exact recorded heads. Recheck changes to either PR
 before acting on the recommendation.
+
+Follow-up, 25 December: the [#95 integration record](../CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
+documents the result publication, guard/report corrections, and current checks.
+The historical findings above remain tied to their original heads; #92 still
+requires its separate reconciliation.

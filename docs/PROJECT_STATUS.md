@@ -1,8 +1,8 @@
 # Current project status
 
-Rechecked on **23 December 2026** against `main` at
-[`1d24caf`](https://github.com/ordinaly/cortex/commit/1d24cafee4b59705b3dfc250f1a48e39dbeb4447).
-The documentation cleanup does not change runtime behavior or experimental defaults.
+Updated on **25 December 2026** for the integration of
+[#95](https://github.com/ordinaly/cortex/pull/95).
+Native runtime behavior and default research policies remain unchanged.
 
 ## Baseline
 
@@ -14,11 +14,12 @@ The documentation cleanup does not change runtime behavior or experimental defau
 | Consolidated research | Questions, selective acquisition, composition, discovery, revision, perception, and articulated causal influence |
 | Predictive-geometry engineering | Last recorded iteration `v1.22-R` was rejected; the validated lazy cache remains the research default |
 | Relational plasticity | Calibrated v0.1 research default; source-aware evidence and execution freshness evaluated separately |
-| Closed articulation loop | v0.1 on `main`; v0.2 tuning and optional temporal guard remain in PR #95 |
+| Closed articulation loop | v0.1 defaults; v0.2 manual tuning/confirmation tools and an opt-in temporal guard, with archived results and an exact integration replay |
 
-[Hosted CI](https://github.com/ordinaly/cortex/actions/runs/47616867636) passed for
-this baseline. The [2 December checkpoint](RESEARCH_CONSOLIDATION_2026_12_02.md)
-records the seven integrated research PRs and their validation scope.
+The [2 December checkpoint](RESEARCH_CONSOLIDATION_2026_12_02.md) records the seven
+integrated research PRs. The [closed-loop result record](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
+documents the subsequent #95 integration; its PR checks provide native/package
+validation for the current integration head.
 
 ## What the evidence supports
 
@@ -53,20 +54,20 @@ The opportunity-exploration result in the
 comes from an external development prototype. It is not part of `main` and uses
 unequal search budgets.
 
-## Open pull requests
+## Legacy pull-request dispositions
 
 | PR | Verified disposition |
 | --- | --- |
 | [#92 — OWR-B characterization](https://github.com/ordinaly/cortex/pull/92) | Three conflicting files. Retain the newer main fixtures; port useful unique comparisons with explicit fixture versions before superseding the old PR. |
-| [#95 — Closed-loop tuning](https://github.com/ordinaly/cortex/pull/95) | Merges cleanly in a local review tree. Hosted guard validation found a feasible candidate, but defaults remain unchanged and the PR needs a result record and current integration checks. |
+| [#95 — Closed-loop tuning](https://github.com/ordinaly/cortex/pull/95) | Integrated optional guard and campaign tools; published results, corrected threshold/reporting defects, and reproduced all archived baseline/selected-policy metrics. No parameter promotion. |
 
-See the [dated PR review](reviews/2026-12-06-open-pr-review.md) for exact heads,
-results, limitations, and completion criteria. Neither PR is merged or closed by
-this documentation revision.
+See the [dated PR review](reviews/2026-12-06-open-pr-review.md) for the original
+heads and #92 completion criteria, and the [#95 result record](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
+for its final integration scope and limitations.
 
 ## Next decision
 
-Complete the documentation and legacy-PR decisions, then evaluate bounded
+Reconcile #92 to complete the legacy-PR work, then evaluate bounded
 exploration and a single connected learning episode. The
 [roadmap](PROJECT_MILESTONES.md) owns the proposed order and acceptance criteria;
 this page owns current capabilities and gaps.
