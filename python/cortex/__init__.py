@@ -80,6 +80,17 @@ from .controller_calibration import (
     select_precision_threshold,
 )
 from .autonomy import ObservationFrame, TrainingReport, train_dataset
+from .closed_articulation_loop import (
+    BackgroundCandidate,
+    ClosedArticulationLoop,
+    ClosedLoopPolicy,
+    ClosedLoopRead,
+    ClosedLoopSnapshot,
+    EvidenceAtom,
+    MemoryActivation,
+    MemoryBasin,
+    StructuralChange,
+)
 from .autonomy_campaign import (
     KnowledgeTimeline,
     PolicyExecution,
@@ -126,6 +137,15 @@ from .knowledge import (
 
 __all__ = [
     "Articulation",
+    "BackgroundCandidate",
+    "ClosedArticulationLoop",
+    "ClosedLoopPolicy",
+    "ClosedLoopRead",
+    "ClosedLoopSnapshot",
+    "EvidenceAtom",
+    "MemoryActivation",
+    "MemoryBasin",
+    "StructuralChange",
     "ArticulationRead",
     "Cortex",
     "CortexRead",
@@ -207,3 +227,12 @@ __all__ = [
     "native_version",
     "train_dataset",
 ]
+
+
+# Opt-in predictive research interface; no change to native runtime allocation.
+from .predictive_memory import (PredictiveMemory, PredictiveMemoryPolicy, PredictiveEvidenceAdapter)
+__all__ += ["PredictiveMemory", "PredictiveMemoryPolicy", "PredictiveEvidenceAdapter"]
+from .trace_memory import TracePredictiveMemory
+__all__ += ["TracePredictiveMemory"]
+from .accordion_memory import AccordionMemory, AccordionPolicy
+__all__ += ["AccordionMemory", "AccordionPolicy"]
