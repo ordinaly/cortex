@@ -123,5 +123,7 @@ before acting on the recommendation.
 
 Follow-up, 25 December: the [#95 integration record](../CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
 documents the result publication, guard/report corrections, and current checks.
-The historical findings above remain tied to their original heads; #92 still
-requires its separate reconciliation.
+The subsequent [#92 reconciliation](../OPEN_WORLD_ROBUSTNESS_B_METADATA_V3_RESULTS.md)
+retains main's fixture and adds matched controls and censored latency reporting
+within the original PR. The historical findings above remain tied to their heads;
+the newer result records own the completed scope.

@@ -9,8 +9,12 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from dataclasses import asdict
+from itertools import groupby
 import json
+from math import ceil
 from pathlib import Path
+import statistics
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,14 +28,25 @@ from cortex.autonomy_temporal_phase_b import (
 )
 from open_world_robustness_world import PROTOCOL, HiddenWorld, build_suite
 
-PROTOCOL_B = "open-world-robustness-v1-owr-b-development"
+PROTOCOL_B = "open-world-robustness-v1-owr-b-metadata-v3"
+DEVELOPMENT_MATERIAL = "owr-b-development-characterization-v1"
 
 
-def _truth_at(world: HiddenWorld, t: int) -> str:
-    for start, end, relation in world.oracle["regime_schedule"]:
-        if int(start) <= t <= int(end):
-            return str(relation)
-    raise ValueError(f"no regime at time {t}")
+def _arrival_order(world: HiddenWorld, *, deduplicate: bool = False):
+    observations = sorted(
+        world.observations,
+        key=lambda row: (row.arrival_time, row.event_time, row.event_id),
+    )
+    if not deduplicate:
+        return observations
+    seen = set()
+    selected = []
+    for row in observations:
+        key = (row.context, row.duplicate_of or row.event_id)
+        if key not in seen:
+            seen.add(key)
+            selected.append(row)
+    return selected
 
 
 def _score(rows):
@@ -64,6 +79,11 @@ def _partitions(rows):
         "settled_recurrence": [
             row for row in rows if row["query_time"] == 160
         ],
+        "transition": [row for row in rows if row["query_time"] in {47, 52, 87, 92, 127, 132}],
+        "novel_transition": [row for row in rows if row["query_time"] in {47, 52, 87, 92}],
+        "early_transition": [row for row in rows if row["query_time"] in {47, 87, 127}],
+        "later_transition": [row for row in rows if row["query_time"] in {52, 92, 132}],
+        "settled": [row for row in rows if row["query_time"] in {70, 110, 160}],
     }
 
 
@@ -98,14 +118,11 @@ def _feed(memory, observation):
     )
 
 
-def _current_cortex_rows(world: HiddenWorld):
+def _current_cortex_rows(world: HiddenWorld, *, deduplicate: bool = False):
     memory = PhaseBTemporalMemory(
         TemporalRobustnessPolicy(source_weighting="unweighted")
     )
-    observations = sorted(
-        world.observations,
-        key=lambda row: (row.arrival_time, row.event_time, row.event_id),
-    )
+    observations = _arrival_order(world, deduplicate=deduplicate)
     cursor = 0
     rows = []
     for query in sorted(world.queries, key=lambda row: (row.query_time, row.query_id)):
@@ -127,22 +144,9 @@ def _current_cortex_rows(world: HiddenWorld):
 def _event_time_replay_rows(world: HiddenWorld, *, deduplicate: bool):
     """Public-data reference: replay only arrived evidence by event time."""
     rows = []
-    arrivals = sorted(
-        world.observations,
-        key=lambda row: (row.arrival_time, row.event_time, row.event_id),
-    )
+    arrivals = _arrival_order(world, deduplicate=deduplicate)
     for query in sorted(world.queries, key=lambda row: (row.query_time, row.query_id)):
         available = [row for row in arrivals if row.arrival_time <= query.query_time]
-        if deduplicate:
-            roots = set()
-            selected = []
-            for row in available:
-                root = row.duplicate_of or row.event_id
-                if root in roots:
-                    continue
-                roots.add(root)
-                selected.append(row)
-            available = selected
         available.sort(key=lambda row: (row.event_time, row.arrival_time, row.event_id))
         memory = PhaseBTemporalMemory(
             TemporalRobustnessPolicy(source_weighting="unweighted")
@@ -161,26 +165,29 @@ def _event_time_replay_rows(world: HiddenWorld, *, deduplicate: bool):
     return rows
 
 
-def _recent_vote_rows(world: HiddenWorld, *, deduplicate: bool, window: int = 7):
+def _recent_vote_rows(
+    world: HiddenWorld, *, deduplicate: bool, window: int = 7,
+    use_event_time: bool = False,
+):
+    if window < 1:
+        raise ValueError("vote window must be positive")
     by_context = defaultdict(list)
     rows = []
-    observations = sorted(
-        world.observations,
-        key=lambda row: (row.arrival_time, row.event_time, row.event_id),
-    )
+    observations = _arrival_order(world, deduplicate=deduplicate)
     cursor = 0
-    seen = set()
     for query in sorted(world.queries, key=lambda row: (row.query_time, row.query_id)):
         while cursor < len(observations) and observations[cursor].arrival_time <= query.query_time:
             observation = observations[cursor]
             cursor += 1
-            root = observation.duplicate_of or observation.event_id
-            if deduplicate and root in seen:
-                continue
-            seen.add(root)
             if observation.observed_relation is not None:
-                by_context[observation.context].append(observation.observed_relation)
-        values = by_context[query.context][-window:]
+                by_context[observation.context].append(observation)
+        available = by_context[query.context]
+        if use_event_time:
+            available = sorted(
+                available,
+                key=lambda row: (row.event_time, row.arrival_time, row.event_id),
+            )
+        values = [row.observed_relation for row in available[-window:]]
         counts = Counter(values)
         answer = None
         if counts:
@@ -199,46 +206,99 @@ def _recent_vote_rows(world: HiddenWorld, *, deduplicate: bool, window: int = 7)
     return rows
 
 
-def _switch_latencies(world: HiddenWorld):
-    """Measure current Cortex adaptation in arrival time for each noninitial regime."""
-    schedule = tuple(world.oracle["regime_schedule"])
-    observations = sorted(
-        world.observations,
-        key=lambda row: (row.arrival_time, row.event_time, row.event_id),
-    )
+def _oracle_rows(world: HiddenWorld):
+    """Evaluator-only ceiling; never feed these answers into a learner."""
+    return [{
+        "query_id": query.query_id,
+        "query_time": query.query_time,
+        "context": query.context,
+        "expected": query.expected_relation,
+        "answer": query.expected_relation,
+        "state": "oracle-current-truth",
+    } for query in sorted(world.queries, key=lambda row: (row.query_time, row.query_id))]
+
+
+def _transition_latencies(world: HiddenWorld, *, deduplicate: bool = False):
+    """First correct executable response within a regime, with censoring.
+
+    Oracle schedules define scoring windows only. The memory sees the same
+    public observations as the corresponding arrival-order query adapter.
+    """
     memory = PhaseBTemporalMemory(
         TemporalRobustnessPolicy(source_weighting="unweighted")
     )
-    unresolved = {
-        (context, int(start)): {
-            "relation": str(relation),
-            "start": int(start),
-            "latency": None,
-        }
-        for context in {row.context for row in observations}
-        for start, _end, relation in schedule[1:]
-    }
-    for observation in observations:
-        _feed(memory, observation)
-        answer, _state = _answer(memory, observation.context)
-        for (context, start), record in unresolved.items():
-            if context != observation.context or record["latency"] is not None:
-                continue
-            if observation.arrival_time < start:
-                continue
-            if answer == record["relation"]:
-                record["latency"] = observation.arrival_time - start
-    by_start = defaultdict(list)
-    for (_context, start), record in unresolved.items():
-        if record["latency"] is not None:
-            by_start[start].append(record["latency"])
+    observations = _arrival_order(world, deduplicate=deduplicate)
+    contexts = sorted({row.context for row in world.observations} |
+                      {query.context for query in world.queries})
+    schedule = tuple(world.oracle["regime_schedule"])
+    records = []
+    for index, (start, end, target) in enumerate(schedule[1:], start=1):
+        prior = {relation for _, _, relation in schedule[:index]}
+        for context in contexts:
+            records.append({
+                "start": int(start),
+                "end": int(end),
+                "context": context,
+                "previous": str(schedule[index - 1][2]),
+                "target": str(target),
+                "kind": "recurrence" if target in prior else "novel",
+                "eligible": None,
+                "latency": None,
+            })
+
+    def capture_preconditions(time):
+        for record in records:
+            if record["eligible"] is None and time >= record["start"]:
+                answer, state = _answer(memory, record["context"])
+                record["eligible"] = (
+                    state == ArticulationState.EXECUTE.value
+                    and answer == record["previous"]
+                )
+
+    for time, batch in groupby(observations, key=lambda row: row.arrival_time):
+        capture_preconditions(time)
+        for observation in batch:
+            _feed(memory, observation)
+        # A query at this timestamp would see the complete arrival batch.
+        for record in records:
+            if (record["eligible"] and record["latency"] is None
+                    and record["start"] <= time <= record["end"]):
+                answer, state = _answer(memory, record["context"])
+                if state == ArticulationState.EXECUTE.value and answer == record["target"]:
+                    record["latency"] = time - record["start"]
+    capture_preconditions(max((record["end"] for record in records), default=0))
+    for record in records:
+        record["censored"] = bool(record["eligible"] and record["latency"] is None)
+    return records
+
+
+def _latency_summary(rows):
+    eligible = [row for row in rows if row["eligible"]]
+    values = sorted(row["latency"] for row in eligible if row["latency"] is not None)
     return {
-        str(start): {
-            "resolved_contexts": len(values),
-            "mean_arrival_latency": sum(values) / len(values) if values else None,
-            "max_arrival_latency": max(values) if values else None,
-        }
-        for start, values in sorted(by_start.items())
+        "cases": len(rows),
+        "eligible": len(eligible),
+        "ineligible": len(rows) - len(eligible),
+        "resolved": len(values),
+        "censored": len(eligible) - len(values),
+        "eligibility_rate": len(eligible) / len(rows) if rows else None,
+        "success_rate": len(values) / len(eligible) if eligible else None,
+        "mean": statistics.mean(values) if values else None,
+        "median": statistics.median(values) if values else None,
+        "p95": values[ceil(0.95 * len(values)) - 1] if values else None,
+        "max": max(values) if values else None,
+    }
+
+
+def _latency_partitions(rows):
+    return {
+        "all": _latency_summary(rows),
+        "novel": _latency_summary([row for row in rows if row["kind"] == "novel"]),
+        "recurrence": _latency_summary([row for row in rows if row["kind"] == "recurrence"]),
+        "by_regime_start": {
+            str(start): _latency_summary([row for row in rows if row["start"] == start])
+            for start in sorted({row["start"] for row in rows})
+        },
     }
 
 
@@ -247,16 +307,25 @@ def run_world(world: HiddenWorld):
         raise ValueError("OWR-B campaign requires stage B")
     methods = {
         "current_cortex_arrival_order": _current_cortex_rows(world),
+        "current_cortex_public_dedupe": _current_cortex_rows(world, deduplicate=True),
         "event_time_replay": _event_time_replay_rows(world, deduplicate=False),
         "event_time_replay_deduplicated": _event_time_replay_rows(world, deduplicate=True),
         "recent7_arrival_vote": _recent_vote_rows(world, deduplicate=False),
         "recent7_deduplicated_vote": _recent_vote_rows(world, deduplicate=True),
+        "recent7_event_time_vote": _recent_vote_rows(world, deduplicate=False, use_event_time=True),
+        "recent7_event_time_deduplicated_vote": _recent_vote_rows(world, deduplicate=True, use_event_time=True),
+        "oracle_current_truth": _oracle_rows(world),
+    }
+    latency_rows = {
+        "current_cortex_arrival_order": _transition_latencies(world),
+        "current_cortex_public_dedupe": _transition_latencies(world, deduplicate=True),
     }
     return {
         "seed": world.seed,
         "fingerprint": world.fingerprint(),
         "metrics": {name: _metrics(rows) for name, rows in methods.items()},
-        "switch_latencies": _switch_latencies(world),
+        "transition_latency": {name: _latency_partitions(rows) for name, rows in latency_rows.items()},
+        "latency_cases": latency_rows,
     }
 
 
@@ -275,68 +344,60 @@ def _pool(results, method, partition):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--worlds", type=int, default=12)
-    parser.add_argument("--material", default="owr-b-development-characterization-v1")
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-
-    worlds = build_suite(
-        material=args.material,
-        count=args.worlds,
-        stages=("B",),
-        scale="development",
-    )
-    results = [run_world(world) for world in worlds]
+def campaign(worlds: int = 12, material: str = DEVELOPMENT_MATERIAL):
+    if worlds < 1:
+        raise ValueError("world count must be positive")
+    suite = build_suite(material=material, count=worlds, stages=("B",), scale="development")
+    results = [run_world(world) for world in suite]
     methods = tuple(results[0]["metrics"])
-    partitions = (
-        "all",
-        "pre_shift",
-        "near_b",
-        "settled_b",
-        "near_c",
-        "settled_c",
-        "near_recurrence",
-        "settled_recurrence",
-    )
+    partitions = tuple(results[0]["metrics"][methods[0]])
     aggregate = {
-        method: {
-            partition: _pool(results, method, partition)
-            for partition in partitions
-        }
+        method: {partition: _pool(results, method, partition) for partition in partitions}
         for method in methods
     }
-    latency_rows = defaultdict(list)
-    for result in results:
-        for start, values in result["switch_latencies"].items():
-            if values["mean_arrival_latency"] is not None:
-                latency_rows[start].append(values["mean_arrival_latency"])
-    aggregate_latencies = {
-        start: sum(values) / len(values)
-        for start, values in sorted(latency_rows.items())
+    latency = {
+        method: _latency_partitions([
+            case for result in results for case in result["latency_cases"][method]
+        ])
+        for method in results[0]["latency_cases"]
     }
-    payload = {
+    configurations = {}
+    for name in methods:
+        configurations[name] = {
+            "role": "oracle_ceiling" if name == "oracle_current_truth" else "public_data_method",
+            "order": "oracle" if name == "oracle_current_truth" else (
+                "event_time_after_arrival_cutoff" if "event_time" in name else "arrival"
+            ),
+            "deduplicates_public_roots": "deduplicated" in name or "public_dedupe" in name,
+            "vote_window": 7 if name.startswith("recent7") else None,
+        }
+    memory = PhaseBTemporalMemory(TemporalRobustnessPolicy(source_weighting="unweighted"))
+    return {
         "protocol": PROTOCOL_B,
         "parent_protocol": PROTOCOL,
         "mode": "development-characterization",
         "fixture_revision": "boundary-collision-v2",
-        "worlds": len(worlds),
-        "cortex_uses_event_time": False,
-        "cortex_deduplicates_public_duplicates": False,
+        "material": material,
+        "worlds": len(suite),
+        "policy": asdict(memory.policy),
+        "regime_policy": asdict(memory.regime_policy),
+        "phase_b_memory_receives_event_time": False,
+        "method_configuration": configurations,
         "aggregate": aggregate,
-        "mean_switch_latency_by_regime_start": aggregate_latencies,
-        "recurrence_comparison": {
-            "novel_b_start": 45,
-            "novel_c_start": 85,
-            "recurrence_a_start": 125,
-            "note": (
-                "Recurrence is compared with prior regime switches, not first-ever "
-                "learning, because the frozen tracker executes its first observation."
-            ),
-        },
+        "transition_latency": latency,
         "world_results": results,
+        "official_seeds_used": False,
+        "owr_e_used": False,
     }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--worlds", type=int, default=12)
+    parser.add_argument("--material", default=DEVELOPMENT_MATERIAL)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    payload = campaign(args.worlds, args.material)
     rendered = json.dumps(payload, sort_keys=True)
     print(rendered)
     if args.output:

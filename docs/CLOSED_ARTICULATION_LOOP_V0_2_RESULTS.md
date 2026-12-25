@@ -96,5 +96,6 @@ it provides no additional generalization evidence. The full tuning, confirmation
 and guard workflows now run only through `workflow_dispatch`. Ordinary CI retains
 the small regression fixtures, native differential tests, and packaging checks.
 
-The next consolidation task is #92. Default-policy promotion and native adoption
-remain separate decisions requiring their own evidence.
+The subsequent [#92 reconciliation](OPEN_WORLD_ROBUSTNESS_B_METADATA_V3_RESULTS.md)
+completes the legacy stack. Default-policy promotion and native adoption remain
+separate decisions requiring their own evidence.

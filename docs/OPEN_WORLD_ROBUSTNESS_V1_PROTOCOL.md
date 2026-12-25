@@ -145,6 +145,13 @@ reactivation latency < first-learning latency
 
 without increasing false switches.
 
+The current development characterization uses the unchanged boundary-collision-v2
+fixture with near-transition queries at +2 and +7. The
+[metadata ablation v3 protocol](OPEN_WORLD_ROBUSTNESS_B_METADATA_V3.md) adds matched
+ordering/deduplication controls and distinguishes eligible, resolved, and censored
+novel/recurrence latency cases. These development measurements are separate from
+the future official gates above.
+
 ### OWR-C — Compound Novelty
 
 Question:

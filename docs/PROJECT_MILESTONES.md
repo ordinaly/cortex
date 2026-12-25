@@ -26,18 +26,18 @@ dates are assigned before the scope is agreed.
 The order expresses dependencies, not a deadline promise. Negative results can
 complete a well-designed experiment without justifying the next implementation.
 
-## Milestone 0: documentation and legacy PR decisions
+## Milestone 0: documentation and legacy PR decisions — completed
 
-- Keep the README short and move detail behind a documentation index.
-- Remove completed tasks from the live roadmap and retain their result reports.
-- Resolve #92 by reconciling its unique comparisons with the newer OWR fixtures.
+- The README and active guides are concise; detailed evidence remains indexed.
+- Completed tasks have result records instead of duplicated live roadmaps.
+- #92 is reconciled on the newer fixture, with
+  [matched controls and corrected latency reporting](OPEN_WORLD_ROBUSTNESS_B_METADATA_V3_RESULTS.md).
 - #95's optional guard and campaign tools are integrated with a
   [result record and replay](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md).
   Parameter promotion remains a separate explicit decision.
 
-The [PR review](reviews/2026-12-06-open-pr-review.md) specifies the remaining work.
-This milestone is complete only when the PR dispositions are recorded; a docs
-cleanup alone does not close it.
+Both legacy PR dispositions are recorded. This completes the planned work package;
+it does not claim that a GitHub milestone object was created or closed.
 
 ## Milestone 1: bounded exploration
 

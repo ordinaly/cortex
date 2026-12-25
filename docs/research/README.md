@@ -78,13 +78,15 @@ runtime. Source and data remain in [`research/`](../../research/) and
 
 ## Open-world robustness and the closed loop
 
-OWR-A–D are development investigations. For the outstanding branches, see
-the [review of #92 and #95](../reviews/2026-12-06-open-pr-review.md).
+OWR-A–D are development investigations. The
+[historical review of #92 and #95](../reviews/2026-12-06-open-pr-review.md)
+links their completed reconciliation records.
 
 - [Closed Articulation Loop v0.1](../CLOSED_ARTICULATION_LOOP_V0_1.md)
 - Closed loop v0.2: [tuning](../CLOSED_ARTICULATION_LOOP_TUNING_V0_2.md), [confirmation](../CLOSED_ARTICULATION_LOOP_V0_2_CONFIRMATION.md), [temporal guard](../CLOSED_ARTICULATION_LOOP_V0_2_TEMPORAL_GUARD.md), [results and integration](../CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
 - [Open-World Robustness v1 — OWR-A development characterization](../OPEN_WORLD_ROBUSTNESS_A_DEVELOPMENT.md)
 - [Open-World Robustness v1 — OWR-B/C/D development characterization](../OPEN_WORLD_ROBUSTNESS_BCD_DEVELOPMENT.md)
+- OWR-B metadata ablation v3: [protocol](../OPEN_WORLD_ROBUSTNESS_B_METADATA_V3.md) · [results](../OPEN_WORLD_ROBUSTNESS_B_METADATA_V3_RESULTS.md)
 - [Cortex Open-World Robustness v1](../OPEN_WORLD_ROBUSTNESS_V1_PROTOCOL.md)
 
 ## Semantic grounding and naming

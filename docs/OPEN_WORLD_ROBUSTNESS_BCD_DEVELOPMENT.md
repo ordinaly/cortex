@@ -6,6 +6,11 @@ Parent protocol: `open-world-robustness-v1`.
 
 Hosted development run: GitHub Actions run `35824518020`.
 
+This is the historical checkpoint. The later
+[OWR-B metadata ablation v3](OPEN_WORLD_ROBUSTNESS_B_METADATA_V3_RESULTS.md)
+preserves its fixture and existing query metrics while adding matched controls
+and replacing uncapped latency measurements with explicit censoring.
+
 This report records the development-only characterization of the frozen Cortex
 system on OWR-B, OWR-C, and OWR-D. No official seed was generated, no
 performance gate was frozen, and no Cortex mechanism was added or tuned against

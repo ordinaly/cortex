@@ -1,0 +1,31 @@
+{
+  "aggregate_metric_groups_checked": 40,
+  "all_retained_metrics_match": true,
+  "baseline_commit": "c04739efd7eb3c1febb5b67cf2dc835e3826108b",
+  "baseline_protocol": "open-world-robustness-v1-owr-b-development",
+  "fingerprints_match": true,
+  "fixture_revision": "boundary-collision-v2",
+  "latency_comparable": false,
+  "latency_note": "v3 adds eligibility, full-arrival-batch checks, regime-end censoring, and raw-case pooling.",
+  "material": "owr-b-development-characterization-v1",
+  "reconciled_protocol": "open-world-robustness-v1-owr-b-metadata-v3",
+  "retained_methods": [
+    "current_cortex_arrival_order",
+    "event_time_replay",
+    "event_time_replay_deduplicated",
+    "recent7_arrival_vote",
+    "recent7_deduplicated_vote"
+  ],
+  "retained_partitions": [
+    "all",
+    "near_b",
+    "near_c",
+    "near_recurrence",
+    "pre_shift",
+    "settled_b",
+    "settled_c",
+    "settled_recurrence"
+  ],
+  "world_metric_groups_checked": 480,
+  "worlds": 12
+}

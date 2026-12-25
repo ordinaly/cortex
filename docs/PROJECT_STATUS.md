@@ -1,7 +1,8 @@
 # Current project status
 
 Updated on **25 December 2026** for the integration of
-[#95](https://github.com/ordinaly/cortex/pull/95).
+[#95](https://github.com/ordinaly/cortex/pull/95) and reconciliation of
+[#92](https://github.com/ordinaly/cortex/pull/92).
 Native runtime behavior and default research policies remain unchanged.
 
 ## Baseline
@@ -18,8 +19,8 @@ Native runtime behavior and default research policies remain unchanged.
 
 The [2 December checkpoint](RESEARCH_CONSOLIDATION_2026_12_02.md) records the seven
 integrated research PRs. The [closed-loop result record](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
-documents the subsequent #95 integration; its PR checks provide native/package
-validation for the current integration head.
+documents #95, and the [OWR-B v3 report](OPEN_WORLD_ROBUSTNESS_B_METADATA_V3_RESULTS.md)
+records #92. The respective PR checks provide native/package validation.
 
 ## What the evidence supports
 
@@ -58,16 +59,15 @@ unequal search budgets.
 
 | PR | Verified disposition |
 | --- | --- |
-| [#92 — OWR-B characterization](https://github.com/ordinaly/cortex/pull/92) | Three conflicting files. Retain the newer main fixtures; port useful unique comparisons with explicit fixture versions before superseding the old PR. |
+| [#92 — OWR-B characterization](https://github.com/ordinaly/cortex/pull/92) | Reconciled within the original PR: retained main's harder fixture, added matched metadata controls, corrected latency censoring, and exactly reproduced retained query metrics. No learner change. |
 | [#95 — Closed-loop tuning](https://github.com/ordinaly/cortex/pull/95) | Integrated optional guard and campaign tools; published results, corrected threshold/reporting defects, and reproduced all archived baseline/selected-policy metrics. No parameter promotion. |
 
 See the [dated PR review](reviews/2026-12-06-open-pr-review.md) for the original
-heads and #92 completion criteria, and the [#95 result record](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
-for its final integration scope and limitations.
+heads. The linked result records above own the final scope and limitations.
 
 ## Next decision
 
-Reconcile #92 to complete the legacy-PR work, then evaluate bounded
-exploration and a single connected learning episode. The
+The legacy PR stack is consolidated. Next, evaluate bounded exploration and a
+single connected learning episode. The
 [roadmap](PROJECT_MILESTONES.md) owns the proposed order and acceptance criteria;
 this page owns current capabilities and gaps.
