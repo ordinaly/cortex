@@ -170,24 +170,38 @@ class Selection:
         return evaluate(self.schemas, episodes)
 
 
-def select(discovery, validation, *, cost_per_unit=0.1, minimum_correct=2):
+def select(discovery, validation, *, cost_per_unit=0.1, minimum_correct=2, retained=()):
     """Deterministic greedy portfolio selection using fresh validation only.
 
     Require zero explicit validation errors per candidate and marginal loss
     reduction greater than syntax cost. Redundant rules earn no marginal gain.
     This gate is heuristic selection, not a generalization guarantee.
+
+    Optional retained rules remain in the returned portfolio without a new
+    charge; only additional coverage can earn admission. The caller owns their
+    earlier validation and evidence IDs. Returned used_episode_ids describe this
+    selection round, not the retained portfolio's complete provenance.
     """
     validation = _episodes(validation)
     if set(discovery.episode_ids) & {e.episode_id for e in validation}:
         raise ValueError('validation episodes must be fresh')
     if not 0 <= cost_per_unit < float('inf') or minimum_correct < 1:
         raise ValueError('invalid selection costs')
-    accepted, rejected, candidates = [], [], []
+    retained = tuple(retained)
+    retained_ids = {r.rule_id for r in retained}
+    retained_heads = {r.head.symbol for r in retained}
+    retained_premises = {a.symbol for r in retained for a in r.body}
+    if (len(retained_ids) != len(retained) or retained_heads & retained_premises or
+            any(r.kind != 'hypothesis' or r.head.polarity != 1 for r in retained)):
+        raise ValueError('retained rules must be unique positive single-stratum hypotheses')
+    accepted, rejected, candidates = list(retained), [], []
     # Only use one predictive stratum: a predicted symbol cannot be a premise.
     # This avoids accidental cross-rule cycles and unsupported multi-step claims.
-    heads = {r.head.symbol for r in discovery.hypotheses}
+    heads = {r.head.symbol for r in discovery.hypotheses} | retained_heads
     for rule in discovery.hypotheses:
-        if any(a.symbol in heads for a in rule.body):
+        if rule.rule_id in retained_ids:
+            continue
+        if rule.head.symbol in retained_premises or any(a.symbol in heads for a in rule.body):
             rejected.append(rule.rule_id)
             continue
         score = evaluate([rule], validation)
@@ -195,7 +209,7 @@ def select(discovery, validation, *, cost_per_unit=0.1, minimum_correct=2):
             rejected.append(rule.rule_id)
         else:
             candidates.append(rule)
-    current = evaluate([], validation)
+    current = evaluate(retained, validation)
     cost = 0.0
     while candidates:
         options = []
