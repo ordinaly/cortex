@@ -40,6 +40,11 @@ A successful repair can leave uncovered contexts where the system abstains.
 No error signal arises merely from abstention, so broadening a rule later requires
 an additional exploration mechanism not implemented here.
 
+The later opt-in [bounded exploration controller](BOUNDED_EXPLORATION_V0_1_PROTOCOL.md)
+adds that trigger around this monitor. It retains separate repair and exploration
+allowances and validates additions against the retained portfolio. This document
+and its recorded campaign continue to describe the original revision behavior.
+
 ## Bounds, evidence and costs
 
 The default run bound is 1,000 new episodes. Evidence IDs, counters and audit
