@@ -16,6 +16,8 @@ from itertools import product
 from json import dumps
 from typing import Iterable, Mapping
 
+from finite_bounds import require_count
+
 
 @dataclass(frozen=True, order=True)
 class Literal:
@@ -98,10 +100,7 @@ class ProofDependencyModel:
         rule_ids = [rule.rule_id for rule in self.rules]
         if len(rule_ids) != len(set(rule_ids)):
             raise ValueError("rule IDs must be unique")
-        if max_proofs_per_literal < 1:
-            raise ValueError("max_proofs_per_literal must be positive")
-
-        self.max_proofs_per_literal = int(max_proofs_per_literal)
+        self.max_proofs_per_literal = require_count(max_proofs_per_literal, "max_proofs_per_literal")
         self._active_facts = set(self.facts)
         self._rule_order = self._validate_and_order_rules()
         self._dirty = True
@@ -154,7 +153,8 @@ class ProofDependencyModel:
 
     @staticmethod
     def _rule_proof_id(rule_id: str, parents: tuple[str, ...]) -> str:
-        payload = rule_id + "|" + "|".join(parents)
+        # Identifiers are opaque caller data and may themselves contain '|'.
+        payload = dumps((rule_id, parents), separators=(",", ":"))
         digest = sha256(payload.encode("utf-8")).hexdigest()[:20]
         return f"proof:{digest}"
 
@@ -179,7 +179,10 @@ class ProofDependencyModel:
                 depth=0,
             )
             nodes[proof_id] = node
-            proof_lists.setdefault(literal, []).append(proof_id)
+            bucket = proof_lists.setdefault(literal, [])
+            bucket.append(proof_id)
+            if len(bucket) > self.max_proofs_per_literal:
+                raise RuntimeError(f"proof bound exceeded for {literal.atom}")
 
         for rule in self._rule_order:
             parent_options = [

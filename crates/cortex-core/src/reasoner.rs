@@ -69,6 +69,9 @@ impl CortexReasoner {
         if cfg.tensor_rates.is_empty() {
             return Err("tensor_rates must not be empty".into());
         }
+        if cfg.refresh_every_active == 0 {
+            return Err("refresh_every_active must be > 0".into());
+        }
         let sigma2 = cfg
             .min_sigma
             .powi(2)
@@ -1217,6 +1220,9 @@ impl CortexReasoner {
     pub fn step(&mut self, x: &[f64], y: Option<f64>) -> Result<Read, String> {
         if x.len() != self.cfg.dim {
             return Err(format!("expected dim {}, got {}", self.cfg.dim, x.len()));
+        }
+        if x.iter().any(|value| !value.is_finite()) || y.is_some_and(|value| !value.is_finite()) {
+            return Err("observations and outcomes must be finite".into());
         }
         let pre_current = self.current_id;
         let pre_centroid =

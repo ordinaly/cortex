@@ -103,11 +103,19 @@ weighted evidence. There is no automatic promotion of hypergraph edges to facts.
 
 The model grounds variables over entities appearing in a context plus explicit
 schema constants. By default at most 10,000 assignments may be examined and at most
-256 derived proofs per literal are accepted by the existing engine. Exceeding a
+256 source and derived proofs combined per literal are accepted by the engine
+(positive and negative literals have separate budgets). Counts must be positive
+integers. Exceeding a
 budget raises an error rather than returning a partial result as a complete answer.
 The grounded literal graph must be acyclic; recursive rules are rejected. Exact
 grounding can be expensive. This prototype does not claim scalability or a memory
 advantage over direct symbolic reasoning. Symbol-version migration is not automatic.
+
+Proof identifiers are opaque implementation details. The January 2027 audit
+changed their encoding to preserve boundaries between caller-supplied IDs;
+rebuild stored research proofs and fingerprints after upgrading. Rule examples
+must withhold the observed answer from their premises, including its opposite
+polarity, just as discovery episodes do.
 
 ## Validation
 

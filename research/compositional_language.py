@@ -12,6 +12,7 @@ from json import dumps
 from types import MappingProxyType
 
 from proof_dependency import Literal, Rule as GroundRule, ProofDependencyModel
+from finite_bounds import require_count
 
 
 @dataclass(frozen=True, order=True)
@@ -163,9 +164,10 @@ class LanguageModel:
     """
     def __init__(self, facts, schemas, *, max_groundings=10000, max_proofs=256):
         self.facts, self.schemas = tuple(facts), tuple(schemas)
-        self.max_groundings, self.max_proofs = max_groundings, max_proofs
-        if not self.facts or max_groundings < 1 or max_proofs < 1:
-            raise ValueError('nonempty facts and positive budgets required')
+        self.max_groundings = require_count(max_groundings, 'max_groundings')
+        self.max_proofs = require_count(max_proofs, 'max_proofs')
+        if not self.facts:
+            raise ValueError('nonempty facts required')
         if len({f.fact_id for f in self.facts}) != len(self.facts):
             raise ValueError('duplicate fact ID')
         if len({r.rule_id for r in self.schemas}) != len(self.schemas):
@@ -251,6 +253,9 @@ class RuleExample:
             raise ValueError('nonempty rule example required')
         for atom in (*self.premises, self.observed):
             atom.literal('example')
+        if any((a.symbol, a.terms) == (self.observed.symbol, self.observed.terms)
+               for a in self.premises):
+            raise ValueError('observed answer must be withheld from premises')
 
 
 def canonical_implication(example):
@@ -302,9 +307,10 @@ class RuleValidation:
 
 def validate_rule(schema, examples, *, minimum_support=2):
     """One-shot prospective gate over explicit labeled outcomes; absence is unknown."""
+    require_count(minimum_support, 'minimum_support')
     examples = tuple(examples)
     ids = [e.evidence_id for e in examples]
-    if minimum_support < 1 or len(ids) != len(set(ids)) or set(ids) & set(schema.evidence_ids):
+    if len(ids) != len(set(ids)) or set(ids) & set(schema.evidence_ids):
         raise ValueError('fresh validation and positive support threshold required')
     supported = refuted = untested = 0
     for example in examples:

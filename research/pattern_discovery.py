@@ -6,6 +6,7 @@ of compression or calibrated probabilities. No held-out labels enter mining.
 """
 from dataclasses import dataclass
 from itertools import combinations
+from finite_bounds import require_count
 
 from compositional_language import (
     Atom, Fact, LanguageModel, MotifExample, RuleExample, Schema,
@@ -81,8 +82,9 @@ def discover(episodes, *, max_atoms=3, max_examined=10000, minimum_episodes=2):
     Candidate order and identities do not depend on input traversal order.
     """
     episodes = _episodes(episodes)
-    if not 2 <= max_atoms <= 4 or max_examined < 1 or minimum_episodes < 2:
-        raise ValueError('invalid discovery bounds')
+    require_count(max_atoms, 'max_atoms', minimum=2, maximum=4)
+    require_count(max_examined, 'max_examined')
+    require_count(minimum_episodes, 'minimum_episodes', minimum=2)
     motifs, rules = {}, {}
     examined = 0
 
@@ -185,7 +187,8 @@ def select(discovery, validation, *, cost_per_unit=0.1, minimum_correct=2, retai
     validation = _episodes(validation)
     if set(discovery.episode_ids) & {e.episode_id for e in validation}:
         raise ValueError('validation episodes must be fresh')
-    if not 0 <= cost_per_unit < float('inf') or minimum_correct < 1:
+    require_count(minimum_correct, 'minimum_correct')
+    if not 0 <= cost_per_unit < float('inf'):
         raise ValueError('invalid selection costs')
     retained = tuple(retained)
     retained_ids = {r.rule_id for r in retained}
