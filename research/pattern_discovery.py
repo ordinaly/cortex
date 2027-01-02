@@ -6,6 +6,7 @@ of compression or calibrated probabilities. No held-out labels enter mining.
 """
 from dataclasses import dataclass
 from itertools import combinations
+from finite_bounds import require_count
 
 from compositional_language import (
     Atom, Fact, LanguageModel, MotifExample, RuleExample, Schema,
@@ -81,8 +82,9 @@ def discover(episodes, *, max_atoms=3, max_examined=10000, minimum_episodes=2):
     Candidate order and identities do not depend on input traversal order.
     """
     episodes = _episodes(episodes)
-    if not 2 <= max_atoms <= 4 or max_examined < 1 or minimum_episodes < 2:
-        raise ValueError('invalid discovery bounds')
+    require_count(max_atoms, 'max_atoms', minimum=2, maximum=4)
+    require_count(max_examined, 'max_examined')
+    require_count(minimum_episodes, 'minimum_episodes', minimum=2)
     motifs, rules = {}, {}
     examined = 0
 
@@ -170,24 +172,39 @@ class Selection:
         return evaluate(self.schemas, episodes)
 
 
-def select(discovery, validation, *, cost_per_unit=0.1, minimum_correct=2):
+def select(discovery, validation, *, cost_per_unit=0.1, minimum_correct=2, retained=()):
     """Deterministic greedy portfolio selection using fresh validation only.
 
     Require zero explicit validation errors per candidate and marginal loss
     reduction greater than syntax cost. Redundant rules earn no marginal gain.
     This gate is heuristic selection, not a generalization guarantee.
+
+    Optional retained rules remain in the returned portfolio without a new
+    charge; only additional coverage can earn admission. The caller owns their
+    earlier validation and evidence IDs. Returned used_episode_ids describe this
+    selection round, not the retained portfolio's complete provenance.
     """
     validation = _episodes(validation)
     if set(discovery.episode_ids) & {e.episode_id for e in validation}:
         raise ValueError('validation episodes must be fresh')
-    if not 0 <= cost_per_unit < float('inf') or minimum_correct < 1:
+    require_count(minimum_correct, 'minimum_correct')
+    if not 0 <= cost_per_unit < float('inf'):
         raise ValueError('invalid selection costs')
-    accepted, rejected, candidates = [], [], []
+    retained = tuple(retained)
+    retained_ids = {r.rule_id for r in retained}
+    retained_heads = {r.head.symbol for r in retained}
+    retained_premises = {a.symbol for r in retained for a in r.body}
+    if (len(retained_ids) != len(retained) or retained_heads & retained_premises or
+            any(r.kind != 'hypothesis' or r.head.polarity != 1 for r in retained)):
+        raise ValueError('retained rules must be unique positive single-stratum hypotheses')
+    accepted, rejected, candidates = list(retained), [], []
     # Only use one predictive stratum: a predicted symbol cannot be a premise.
     # This avoids accidental cross-rule cycles and unsupported multi-step claims.
-    heads = {r.head.symbol for r in discovery.hypotheses}
+    heads = {r.head.symbol for r in discovery.hypotheses} | retained_heads
     for rule in discovery.hypotheses:
-        if any(a.symbol in heads for a in rule.body):
+        if rule.rule_id in retained_ids:
+            continue
+        if rule.head.symbol in retained_premises or any(a.symbol in heads for a in rule.body):
             rejected.append(rule.rule_id)
             continue
         score = evaluate([rule], validation)
@@ -195,7 +212,7 @@ def select(discovery, validation, *, cost_per_unit=0.1, minimum_correct=2):
             rejected.append(rule.rule_id)
         else:
             candidates.append(rule)
-    current = evaluate([], validation)
+    current = evaluate(retained, validation)
     cost = 0.0
     while candidates:
         options = []

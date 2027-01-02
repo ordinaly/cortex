@@ -6,6 +6,7 @@ blocks. An observed failure is evidence of mismatch, not a diagnosis of drift.
 """
 from copy import deepcopy
 from dataclasses import dataclass, field
+from finite_bounds import require_count
 
 from compositional_language import Atom, LanguageModel
 from pattern_discovery import Discovery, Episode, discover, select
@@ -46,10 +47,14 @@ class RevisingLanguage:
     A false alarm can suspend a useful rule until fresh evidence revalidates it.
     """
     def __init__(self, selection, *, block_size=4, max_steps=1000, max_examined=10000,
-                 counterexample_limit=1, evidence_window=4):
-        if (block_size < 2 or max_steps < 1 or max_examined < 1 or
-                not 1 <= counterexample_limit <= evidence_window):
-            raise ValueError('positive bounds and blocks of at least two required')
+                 counterexample_limit=1, evidence_window=4, max_searches=None):
+        require_count(block_size, 'block_size', minimum=2)
+        require_count(max_steps, 'max_steps')
+        require_count(max_examined, 'max_examined')
+        require_count(evidence_window, 'evidence_window')
+        require_count(counterexample_limit, 'counterexample_limit', maximum=evidence_window)
+        if max_searches is not None:
+            require_count(max_searches, 'max_searches', minimum=0)
         heads = {r.head.symbol for r in selection.schemas}
         if any(r.kind != 'hypothesis' or r.head.polarity != 1 or
                any(a.symbol in heads for a in r.body) for r in selection.schemas):
@@ -64,6 +69,7 @@ class RevisingLanguage:
         self.block_size, self.max_steps, self.max_examined = block_size, max_steps, max_examined
         self.steps = []
         self.searches = self.examined = self.validation_rounds = 0
+        self.max_searches = max_searches
 
     def step(self, episode):
         """Score pre-update predictions, then consume labels and revise atomically."""
@@ -77,11 +83,19 @@ class RevisingLanguage:
         self.__dict__.update(trial.__dict__)
         return result
 
+    def _before_feedback(self, episode, predictions):
+        """Extension point: query identities and predictions, before label updates."""
+
+    def _after_feedback(self, episode, predictions):
+        """Extension point after ordinary repair; return additional admitted IDs."""
+        return ()
+
     def _step(self, episode):
         context = episode.facts[0].context
         model = LanguageModel(episode.facts, tuple(self.active.values()))
         predictions = tuple(model.explain(Atom(a.symbol, a.terms), context).state
                             for a in episode.outcomes)
+        self._before_feedback(episode, predictions)
         witnesses = []
         failed = set()
         # Attribute using each rule's own proof, not merely a shared head symbol.
@@ -110,7 +124,8 @@ class RevisingLanguage:
                 self.strikes[rule.rule_id] = recent[-self.evidence_window:]
                 if sum(self.strikes[rule.rule_id]) >= self.counterexample_limit:
                     failed.add(rule.rule_id)
-        for rule_id in failed:
+        # Pending insertion order determines priority under a shared repair cap.
+        for rule_id in sorted(failed):
             rule = self.active.pop(rule_id)
             self.quarantined[rule_id] = rule
             self.pending.setdefault(rule.head.symbol, _Repair())
@@ -122,6 +137,8 @@ class RevisingLanguage:
                 continue  # Missing labels cannot validate or refute a candidate.
             sample = Episode(episode.episode_id, episode.facts, outcomes)
             if repair.discovery is None:
+                if self.max_searches is not None and self.searches >= self.max_searches:
+                    continue  # Quarantine remains effective when repair cannot search.
                 repair.proposal.append(sample)
                 if len(repair.proposal) == self.block_size:
                     repair.discovery = discover(repair.proposal, max_examined=self.max_examined)
@@ -146,6 +163,7 @@ class RevisingLanguage:
                         del self.pending[symbol]
                     else:
                         self.pending[symbol] = _Repair()
+        admitted.extend(self._after_feedback(episode, predictions))
         correct = sum(p == a.polarity for p, a in zip(predictions, episode.outcomes))
         wrong = sum(p != 0 and p != a.polarity for p, a in zip(predictions, episode.outcomes))
         result = RevisionStep(episode.episode_id, predictions, correct, wrong,

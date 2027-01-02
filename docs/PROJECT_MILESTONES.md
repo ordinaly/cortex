@@ -39,7 +39,15 @@ complete a well-designed experiment without justifying the next implementation.
 Both legacy PR dispositions are recorded. This completes the planned work package;
 it does not claim that a GitHub milestone object was created or closed.
 
-## Milestone 1: bounded exploration
+## Milestone 1: bounded exploration — acceptance still open
+
+Tracked in [#118](https://github.com/ordinaly/cortex/issues/118).
+The [v0.1 experiment](BOUNDED_EXPLORATION_V0_1_RESULTS.md) is complete: the opt-in
+trigger improves clean-broadening coverage and preserves unaffected knowledge,
+but fails the periodic-comparison and no-signal error gates. Its implementation
+and mixed result are recorded in [#119](https://github.com/ordinaly/cortex/pull/119).
+Revise admission/trigger behavior under a new protocol and fresh evaluation
+streams before closing this milestone; keep the original result unchanged.
 
 Question: can Cortex notice useful questions it keeps declining to answer?
 

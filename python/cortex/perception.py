@@ -126,8 +126,10 @@ class PerceptionAdapter:
     """
     def __init__(self, runtime: CortexStepRuntime, *, feature_space: str, feature_dim: int,
                  max_frames=1000):
-        if not feature_space or feature_dim < 1 or max_frames < 1:
-            raise ValueError('feature contract and positive bounds required')
+        if any(type(value) is not int or value < 1 for value in (feature_dim, max_frames)):
+            raise ValueError('feature_dim and max_frames must be positive integers')
+        if not feature_space:
+            raise ValueError('feature contract required')
         self.runtime = runtime
         self.feature_space, self.feature_dim, self.max_frames = feature_space, feature_dim, max_frames
         self.names: list[NameEvidence] = []

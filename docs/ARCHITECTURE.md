@@ -84,6 +84,7 @@ available components, not a claim that one controller already connects them all.
 | Typed composition | Preserve roles, contexts, alternative proofs, and retraction | [Composition](CORTEX_COMPOSITIONAL_LANGUAGE_V0_1.md) |
 | Pattern discovery | Propose bounded recurring motifs and validate predictive rules | [Discovery](CORTEX_PATTERN_DISCOVERY_V0_1.md) |
 | Rule revision | Quarantine implicated rules and validate replacements on later evidence | [Revision](CORTEX_RULE_REVISION_V0_1.md) |
+| Bounded exploration | Opt-in discovery after repeated abstention, with separate repair allowance and fresh marginal validation | [Frozen exploration protocol](BOUNDED_EXPLORATION_V0_1_PROTOCOL.md) |
 | Closed articulation loop | Connect foreground structure, bounded research memory, and guarded reactivation | [Closed loop](CLOSED_ARTICULATION_LOOP_V0_1.md) |
 
 ```mermaid
@@ -97,12 +98,15 @@ flowchart TD
     R --> Q["Predict before observing the answer"]
     Q -->|"Proof-backed counterexample"| X["Quarantine implicated rules"]
     X --> V
+    Q -->|"Repeated abstention, opt-in"| B["Bounded exploration"]
+    B --> D
 ```
 
 Episode boundaries, primitive types, observed outcomes, and acceptance decisions
-still come from the caller. Repeated abstention alone does not trigger discovery
-in the current revision monitor. The [roadmap](PROJECT_MILESTONES.md) makes these
-integration gaps explicit.
+still come from the caller. The original revision monitor responds only to
+counterexamples. The opt-in exploration controller can also initiate discovery
+from repeated abstention; its trigger and acceptance gates have a separate
+protocol. The [roadmap](PROJECT_MILESTONES.md) owns the remaining integration work.
 
 ## Engineering choices
 

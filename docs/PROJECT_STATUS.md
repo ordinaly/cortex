@@ -1,8 +1,8 @@
 # Current project status
 
-Updated on **25 December 2026** for the integration of
-[#95](https://github.com/ordinaly/cortex/pull/95) and reconciliation of
-[#92](https://github.com/ordinaly/cortex/pull/92).
+Updated on **28 December 2026** for the bounded-exploration experiment in
+[#119](https://github.com/ordinaly/cortex/pull/119), following the integration of
+[#95](https://github.com/ordinaly/cortex/pull/95) and [#92](https://github.com/ordinaly/cortex/pull/92).
 Native runtime behavior and default research policies remain unchanged.
 
 ## Baseline
@@ -16,11 +16,14 @@ Native runtime behavior and default research policies remain unchanged.
 | Predictive-geometry engineering | Last recorded iteration `v1.22-R` was rejected; the validated lazy cache remains the research default |
 | Relational plasticity | Calibrated v0.1 research default; source-aware evidence and execution freshness evaluated separately |
 | Closed articulation loop | v0.1 defaults; v0.2 manual tuning/confirmation tools and an opt-in temporal guard, with archived results and an exact integration replay |
+| Bounded exploration | Opt-in trigger implemented; clean broadening improves, but periodic-comparison and no-signal gates fail; milestone 1 remains open |
 
 The [2 December checkpoint](RESEARCH_CONSOLIDATION_2026_12_02.md) records the seven
 integrated research PRs. The [closed-loop result record](CLOSED_ARTICULATION_LOOP_V0_2_RESULTS.md)
 documents #95, and the [OWR-B v3 report](OPEN_WORLD_ROBUSTNESS_B_METADATA_V3_RESULTS.md)
 records #92. The respective PR checks provide native/package validation.
+The [exploration result](BOUNDED_EXPLORATION_V0_1_RESULTS.md) records all 144 paired
+cases, resource costs, and the two failed acceptance gates.
 
 ## What the evidence supports
 
@@ -45,7 +48,7 @@ that every research component is integrated or promoted into the native runtime.
 | Gap | Consequence |
 | --- | --- |
 | Perception-to-learner integration | Explicitly accepted statements still need episode construction, outcome acquisition, and delivery to learning/revision |
-| Discovery from persistent abstention | The current counterexample monitor can remain too narrow while avoiding wrong predictions |
+| Exploration acceptance | The new trigger recovers useful coverage, but repeated search can admit chance rules; its frozen acceptance criteria are not yet met |
 | External perception evaluation | No demonstrated natural-video identity/relation result from a neural provider |
 | Full resource accounting | Folded active state alone does not establish lower total retained bytes or computation |
 | Native promotion | Research mechanisms require a new accepted contract and differential implementation |
@@ -67,7 +70,9 @@ heads. The linked result records above own the final scope and limitations.
 
 ## Next decision
 
-The legacy PR stack is consolidated. Next, evaluate bounded exploration and a
-single connected learning episode. The
+The legacy PR stack is consolidated. Bounded exploration v0.1 is evaluated but
+does not meet every acceptance criterion. Next, address false discoveries and
+the periodic comparison under a new frozen protocol before claiming milestone 1
+complete or moving to a connected learning episode. The
 [roadmap](PROJECT_MILESTONES.md) owns the proposed order and acceptance criteria;
 this page owns current capabilities and gaps.

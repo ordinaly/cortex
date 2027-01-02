@@ -21,6 +21,7 @@ runtime. Source and data remain in [`research/`](../../research/) and
 - [Semantics for Cortex possibility geometry](../CORTEX_POSSIBILITY_SEMANTICS.md)
 - [Question learning v0.2](../CORTEX_QUESTION_LEARNING_V0_2.md)
 - [Counterexample-driven rule revision v0.1](../CORTEX_RULE_REVISION_V0_1.md)
+- Bounded exploration v0.1: [protocol](../BOUNDED_EXPLORATION_V0_1_PROTOCOL.md) · [mixed result](../BOUNDED_EXPLORATION_V0_1_RESULTS.md)
 - [Selective training v0.3](../CORTEX_SELECTIVE_TRAINING_V0_3.md)
 
 ## Finite oracles and experimental memory
